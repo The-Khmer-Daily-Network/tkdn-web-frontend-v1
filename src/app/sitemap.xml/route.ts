@@ -43,7 +43,7 @@ async function getAllNews(): Promise<NewsArticle[]> {
 
   try {
     const baseUrl = getApiBaseUrl();
-    const response = await fetch(`${baseUrl}/news`, {
+    const response = await fetch(`${baseUrl}/news/catalog`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

@@ -34,11 +34,6 @@ interface NewsArticle {
     name: string;
   } | null;
   cover: string | null;
-  middle_video_url: string | null;
-  content_blocks: Array<{
-    subtitle: string | null;
-    paragraph: string;
-  }>;
 }
 
 async function getRecentNews(): Promise<NewsArticle[]> {
@@ -46,7 +41,7 @@ async function getRecentNews(): Promise<NewsArticle[]> {
 
   try {
     const baseUrl = getApiBaseUrl();
-    const response = await fetch(`${baseUrl}/news`, {
+    const response = await fetch(`${baseUrl}/news/catalog`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
