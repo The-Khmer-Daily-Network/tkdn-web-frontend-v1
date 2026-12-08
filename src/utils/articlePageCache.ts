@@ -1,8 +1,9 @@
 /**
  * ISR windows — CDN serves cached HTML; admin save + Laravel SEO hook call revalidatePath
  * so content stays fresh without no-store on every request (lower Fast Origin Transfer).
+ * Article HTML is purged on publish, so the fallback window can stay long.
  */
-export const ARTICLE_PAGE_REVALIDATE_SECONDS = 300;
+export const ARTICLE_PAGE_REVALIDATE_SECONDS = 3600;
 export const SITEMAP_REVALIDATE_SECONDS = 3600;
 export const NEWS_SITEMAP_REVALIDATE_SECONDS = 900;
 export const OG_IMAGE_REVALIDATE_SECONDS = 3600;

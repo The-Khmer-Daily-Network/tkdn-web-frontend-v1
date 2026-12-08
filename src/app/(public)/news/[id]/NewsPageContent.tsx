@@ -1595,7 +1595,7 @@ const logVideoDebug = (
               {news.map((article) => (
                 <Link
                   key={article.id}
-                  href={getNewsPath(article)}
+                  prefetch={false} href={getNewsPath(article)}
                   onClick={(e) => handleNewsCardNavigate(e, article)}
                   className="flex flex-col gap-3 cursor-pointer hover:opacity-90 transition-opacity"
                 >
@@ -1677,7 +1677,7 @@ const logVideoDebug = (
               {news.map((article) => (
                 <Link
                   key={article.id}
-                  href={getNewsPath(article)}
+                  prefetch={false} href={getNewsPath(article)}
                   onClick={(e) => handleNewsCardNavigate(e, article)}
                   className="flex flex-col space-y-3 cursor-pointer hover:opacity-90 transition-opacity"
                 >

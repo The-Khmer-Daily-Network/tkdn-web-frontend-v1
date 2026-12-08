@@ -147,7 +147,7 @@ export default function NationalFeature({
         <div className="grid grid-cols-1 xl:grid-cols-5 gap-5 items-stretch">
           {featuredArticle && (
             <Link
-              href={getNewsPath(featuredArticle)}
+              prefetch={false} href={getNewsPath(featuredArticle)}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 e.preventDefault();
@@ -198,7 +198,7 @@ export default function NationalFeature({
             {sideArticles.map((article) => (
               <Link
                 key={article.id}
-                href={getNewsPath(article)}
+                prefetch={false} href={getNewsPath(article)}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
@@ -249,7 +249,7 @@ export default function NationalFeature({
             {remainingArticles.map((article) => (
               <Link
                 key={article.id}
-                href={getNewsPath(article)}
+                prefetch={false} href={getNewsPath(article)}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();

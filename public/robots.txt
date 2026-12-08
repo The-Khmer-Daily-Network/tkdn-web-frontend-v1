@@ -36,7 +36,8 @@ Disallow: /test-cover-modal
 Disallow: /statistics
 Disallow: /api/
 
-# Googlebot specific rules - optimized for news indexing
+# Googlebot specific rules - optimized for news indexing.
+# Googlebot does not inherit the * group, so /api must be listed here too.
 User-agent: Googlebot
 Allow: /
 Allow: /news/
@@ -44,6 +45,7 @@ Allow: /home
 Allow: /about-us
 Allow: /video
 Allow: /latest
+Disallow: /api/
 
 # Googlebot News specific rules
 User-agent: Googlebot-News

@@ -14,7 +14,7 @@ import type { News } from "@/types/news";
 import { articlePageFetchInit } from "@/utils/articlePageCache";
 
 /** ISR at CDN; cleared immediately on admin save via revalidatePath. */
-export const revalidate = 300;
+export const revalidate = 3600;
 
 interface NewsMetadataModel {
   id?: number;
@@ -35,10 +35,6 @@ const LIST_ROUTES = new Set(["latest", "video"]);
 
 function isListRoute(idParam: string): boolean {
   return LIST_ROUTES.has(idParam.toLowerCase());
-}
-
-function getArticleOgImageUrl(idParam: string, baseUrl: string): string {
-  return `${baseUrl}/api/news/${encodeURIComponent(idParam)}/og-image`;
 }
 
 async function fetchArticle(apiPath: string): Promise<NewsMetadataModel | null> {
@@ -70,24 +66,24 @@ const getNewsBySlug = cache(async (slug: string) => {
   if (!slug || !isApiConfigured()) return null;
 
   try {
-    const response = await fetch(`${getApiBaseUrl()}/news`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    ...articlePageFetchInit(),
-  });
+    const response = await fetch(`${getApiBaseUrl()}/news/catalog`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      ...articlePageFetchInit(),
+    });
 
-  if (!response.ok) return null;
+    if (!response.ok) return null;
 
-  const data = await response.json();
-  const articles: NewsMetadataModel[] = Array.isArray(data?.data) ? data.data : [];
-  return (
-    articles.find(
-      (article) => slugifyNewsTitle(article?.title || "") === slug,
-    ) || null
-  );
+    const data = await response.json();
+    const articles: NewsMetadataModel[] = Array.isArray(data?.data) ? data.data : [];
+    const match =
+      articles.find(
+        (article) => slugifyNewsTitle(article?.title || "") === slug,
+      ) || null;
+    if (!match?.id) return null;
+    return getNewsById(match.id);
   } catch {
     return null;
   }
@@ -144,7 +140,7 @@ export async function generateMetadata({
 
   if (news) {
     const baseUrl = SITE_URL;
-    const imageUrl = getArticleOgImageUrl(idParam, baseUrl);
+    const imageUrl = resolveArticleImageUrl(baseUrl, news);
     const title = `${news.title} - The Khmer Daily Network`;
     const url = resolvedId
       ? `${baseUrl}${getNewsPath({ id: resolvedId, title: news.title || "" })}`

@@ -417,7 +417,7 @@ export default function CategoryPage() {
               {news.map((article) => (
                 <Link
                   key={article.id}
-                  href={getNewsPath(article)}
+                  prefetch={false} href={getNewsPath(article)}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();
@@ -486,7 +486,7 @@ export default function CategoryPage() {
               {news.map((article) => (
                 <Link
                   key={article.id}
-                  href={getNewsPath(article)}
+                  prefetch={false} href={getNewsPath(article)}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();

@@ -138,7 +138,7 @@ export default function VideoFeature({
         {videos.map((video) => (
           <Link
             key={video.id}
-            href={getNewsPath(video)}
+            prefetch={false} href={getNewsPath(video)}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();

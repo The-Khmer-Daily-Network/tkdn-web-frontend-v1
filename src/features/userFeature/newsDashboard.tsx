@@ -223,7 +223,7 @@ export default function NewsDashboard({
         {mainArticle && (
           <div className="lg:col-span-2">
             <Link
-              href={getNewsPath(mainArticle)}
+              prefetch={false} href={getNewsPath(mainArticle)}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 e.preventDefault();
@@ -278,7 +278,7 @@ export default function NewsDashboard({
             {otherArticles.slice(0, 2).map((article) => (
               <Link
                 key={article.id}
-                href={getNewsPath(article)}
+                prefetch={false} href={getNewsPath(article)}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
@@ -329,7 +329,7 @@ export default function NewsDashboard({
           {displayedArticles.map((article) => (
             <Link
               key={article.id}
-              href={getNewsPath(article)}
+              prefetch={false} href={getNewsPath(article)}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 e.preventDefault();

@@ -231,7 +231,7 @@ export default function VideoDashboard() {
         <div className="lg:col-span-2">
           {mainVideo && (
             <Link
-              href={getNewsPath(mainVideo)}
+              prefetch={false} href={getNewsPath(mainVideo)}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 e.preventDefault();
@@ -337,7 +337,7 @@ export default function VideoDashboard() {
                 return (
               <Link
                 key={video.id}
-                href={getNewsPath(video)}
+                prefetch={false} href={getNewsPath(video)}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
@@ -437,7 +437,7 @@ export default function VideoDashboard() {
                 return (
               <Link
                 key={video.id}
-                href={getNewsPath(video)}
+                prefetch={false} href={getNewsPath(video)}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
